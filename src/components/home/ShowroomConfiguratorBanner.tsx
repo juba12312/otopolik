@@ -5,9 +5,19 @@ import Link from "next/link";
 import FlatMatPreview from "@/components/configurator/FlatMatPreview";
 import { FLOOR_COLORS, EDGE_COLORS, type MatColor } from "@/lib/mat-colors";
 
+// Taşınan logo seçenekleri — önizlemede ÇİZİLMEZ, yalnızca yapılandırıcıya
+// aktarılan seçim. Değerler {0,1,2} sanitize aralığıyla hizalı.
+const LOGO_OPTIONS = [
+  { count: 0, label: "Yok" },
+  { count: 1, label: "Sürücü" },
+  { count: 2, label: "Ön İki" },
+] as const;
+
 export default function ShowroomConfiguratorBanner() {
   const [selectedFloor, setSelectedFloor] = useState<MatColor>(FLOOR_COLORS[0]);
-  const [selectedEdge, setSelectedEdge] = useState<MatColor>(EDGE_COLORS[0]);
+  // Kenar varsayılanı yapılandırıcının fresh-default'una hizalı → Alev Kırmızı.
+  const [selectedEdge, setSelectedEdge] = useState<MatColor>(EDGE_COLORS[10]);
+  const [logoCount, setLogoCount] = useState(0);
 
   // A small clean subset for the homepage mini-preview
   const miniFloors = [
@@ -25,26 +35,43 @@ export default function ShowroomConfiguratorBanner() {
     EDGE_COLORS.find(c => c.slug === "canli-sari")!,
   ].filter(Boolean);
 
+  // Seçimi yapılandırıcıya taşı: taban + kenar + logo sayısı.
+  const configuratorHref = `/olusturucu?taban=${selectedFloor.slug}&kenar=${selectedEdge.slug}&logo=${logoCount}`;
+
   return (
-    <section className="blk" style={{ paddingTop: 0 }}>
-      <div className="wrap">
-        <div className="config rev overflow-hidden relative rounded-[28px] border border-white/5">
-          <div className="bg"></div>
-          <div className="shade z-1"></div>
-          
+    <section className="pb-16 sm:pb-[72px]">
+      <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+        <div className="relative flex min-h-[480px] items-center overflow-hidden rounded-[28px] border border-white/10">
+          <div
+            className="absolute inset-0 bg-cover bg-center"
+            style={{ backgroundImage: "url(/media/hero-poster.jpg)" }}
+          />
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(90deg, rgba(5,5,5,0.94) 0%, rgba(5,5,5,0.55) 55%, rgba(5,5,5,0.15) 100%)",
+            }}
+          />
+
           <div className="relative z-10 w-full grid lg:grid-cols-12 gap-8 items-center p-8 sm:p-12 md:p-16">
             {/* Left column: Info */}
             <div className="lg:col-span-7 flex flex-col justify-center text-left">
-              <span className="mono font-bold" style={{ color: "var(--red-hot)", letterSpacing: "0.2em" }}>TASARLA</span>
-              <h2 className="mt-3 text-4xl sm:text-5xl font-bold leading-tight text-white">Kendi setini <em>60 saniyede</em> tasarla.</h2>
+              <span
+                className="font-mono text-[11px] font-bold uppercase tracking-[0.2em]"
+                style={{ color: "var(--red-hot)" }}
+              >
+                TASARLA
+              </span>
+              <h2 className="mt-3 text-4xl sm:text-5xl font-bold leading-tight text-white">Kendi setini <em className="not-italic text-[var(--red-hot)]">60 saniyede</em> tasarla.</h2>
               <p className="mt-4 text-white/70 max-w-md">Aracını seç, taban ve kenar rengini belirle, canlı önizlemeyle sipariş ver.</p>
-              
+
               <div className="w-full max-w-sm mt-6 mb-6">
                 {/* Visual Progress Steps */}
                 <div className="relative flex items-center justify-between">
                   <div className="absolute left-0 right-0 top-[14px] h-0.5 -translate-y-1/2 bg-white/10 z-0" />
                   <div className="absolute left-0 right-1/2 top-[14px] h-0.5 -translate-y-1/2 bg-[var(--brand-red)] z-0 transition-all duration-500" />
-                  
+
                   {/* Step 1 */}
                   <div className="relative z-10 flex flex-col items-center gap-2">
                     <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[var(--brand-red)] text-[10px] font-bold text-white shadow-[0_0_10px_rgba(237,27,36,0.5)]">
@@ -70,11 +97,11 @@ export default function ShowroomConfiguratorBanner() {
                   </div>
                 </div>
               </div>
-              
+
               <div className="mt-8">
                 <Link
                   className="btn-press btn-red-rich inline-flex items-center justify-center gap-2.5 rounded-full px-8 py-4 text-[13px] font-bold uppercase tracking-[0.09em] text-white shadow-[0_4px_15px_rgba(237,27,36,0.4)]"
-                  href="/olusturucu"
+                  href={configuratorHref}
                 >
                   Tasarlamaya Başla →
                 </Link>
@@ -87,7 +114,7 @@ export default function ShowroomConfiguratorBanner() {
               <span className="text-[9px] font-mono font-bold text-white/40 uppercase tracking-widest mb-4">
                 İNTERAKTİF ÖNİZLEME (CANLI)
               </span>
-              
+
               <div className="w-full max-w-[200px] aspect-[4/4.3] relative z-10">
                 <FlatMatPreview floor={selectedFloor} edge={selectedEdge} heelPad={true} />
               </div>
@@ -136,6 +163,30 @@ export default function ShowroomConfiguratorBanner() {
                         style={{ backgroundColor: c.hex }}
                         title={c.name}
                       />
+                    ))}
+                  </div>
+                </div>
+
+                {/* Logo Option (taşınır — önizlemede çizilmez) */}
+                <div>
+                  <span className="block text-[10px] font-mono font-bold text-white/50 uppercase tracking-wider mb-2">
+                    Logo: <span className="text-white">{LOGO_OPTIONS.find((o) => o.count === logoCount)?.label}</span>
+                  </span>
+                  <div className="flex gap-2">
+                    {LOGO_OPTIONS.map((o) => (
+                      <button
+                        key={o.count}
+                        type="button"
+                        onClick={() => setLogoCount(o.count)}
+                        aria-pressed={logoCount === o.count}
+                        className={`flex-1 rounded-full border px-3 py-2 text-[11px] font-bold uppercase tracking-wide transition-all ${
+                          logoCount === o.count
+                            ? "border-[var(--brand-red)] bg-[var(--brand-red)]/15 text-white shadow-[0_0_10px_rgba(237,27,36,0.3)]"
+                            : "border-white/10 text-white/55 hover:border-white/25 hover:text-white"
+                        }`}
+                      >
+                        {o.label}
+                      </button>
                     ))}
                   </div>
                 </div>

@@ -39,7 +39,7 @@ export default async function ThankYouPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#f5f4ef] text-[#111214]">
+    <div className="min-h-screen bg-background text-foreground">
     <div className="mx-auto max-w-2xl px-4 pt-32 pb-20 text-center sm:pt-40 sm:pb-28">
       <div className="relative mx-auto flex h-24 w-24 items-center justify-center">
         <svg
@@ -60,16 +60,16 @@ export default async function ThankYouPage() {
           />
         </svg>
         <span
-          className="animate-check-spread flex h-16 w-16 items-center justify-center rounded-[1.5rem] border-2 border-[var(--red-hot)]/60 bg-white shadow-[0_14px_40px_rgba(25,23,20,0.08)]"
+          className="animate-check-spread flex h-16 w-16 items-center justify-center rounded-[1.5rem] border-2 border-[var(--red-hot)]/60 bg-surface shadow-[0_14px_40px_rgba(0,0,0,0.5)]"
           style={{ animationDelay: "0.7s" }}
         >
           <CheckIcon className="h-8 w-8 text-[var(--red-hot)]" aria-hidden="true" />
         </span>
       </div>
-      <h1 className="mt-8 font-heading text-4xl font-bold tracking-[-0.03em] text-[#111214] sm:text-5xl">
+      <h1 className="mt-8 font-heading text-4xl font-bold tracking-[-0.03em] text-white sm:text-5xl">
         {title}
       </h1>
-      <p className="mt-5 leading-relaxed text-black/60">{description}</p>
+      <p className="mt-5 leading-relaxed text-white/60">{description}</p>
 
       <ol
         aria-label="Sipariş süreci"
@@ -95,11 +95,11 @@ export default async function ThankYouPage() {
               )}
               {step.state === "pending" && (
                 <span
-                  className="h-2.5 w-2.5 rounded-full border border-black/15 bg-black/10"
+                  className="h-2.5 w-2.5 rounded-full border border-white/15 bg-white/10"
                   aria-hidden="true"
                 />
               )}
-              <span className="spec-value whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.14em] text-black/55">
+              <span className="spec-value whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.14em] text-white/55">
                 {step.label}
               </span>
             </div>
@@ -109,7 +109,7 @@ export default async function ThankYouPage() {
                 className={
                   i === 0
                     ? "mx-2 mb-5 h-px w-8 flex-1 bg-[var(--red-hot)]/70 sm:w-auto"
-                    : "mx-2 mb-5 h-px w-8 flex-1 bg-black/10 sm:w-auto"
+                    : "mx-2 mb-5 h-px w-8 flex-1 bg-white/10 sm:w-auto"
                 }
               />
             )}
@@ -117,27 +117,27 @@ export default async function ThankYouPage() {
         ))}
       </ol>
 
-      <p className="mt-10 text-sm text-black/60">Herhangi bir sorunuz olursa</p>
+      <p className="mt-10 text-sm text-white/60">Herhangi bir sorunuz olursa</p>
       <a
         href={`tel:${settings.phoneDisplay.replace(/\s/g, "")}`}
-        className="spec-value mt-1 inline-block text-lg font-semibold text-[#111214] transition-colors hover:text-[#e3262e]"
+        className="spec-value mt-1 inline-block text-lg font-semibold text-white transition-colors hover:text-[var(--red-hot)]"
       >
         {settings.phoneDisplay}
       </a>
-      <p className="mt-1 text-sm text-black/60">
+      <p className="mt-1 text-sm text-white/60">
         numaralı hattımızdan bize ulaşabilirsiniz.
       </p>
 
       <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
         <Link
           href={primaryHref}
-          className="btn-press inline-flex min-h-12 items-center rounded-xl bg-[#e3262e] px-7 text-xs font-bold uppercase tracking-[0.08em] text-white hover:bg-[#c91f28]"
+          className="btn-press inline-flex min-h-12 items-center rounded-xl bg-[var(--brand-red)] px-7 text-xs font-bold uppercase tracking-[0.08em] text-white hover:bg-[var(--brand-red-dark)]"
         >
           {primaryCta}
         </Link>
         <Link
           href="/"
-          className="btn-press inline-flex min-h-12 items-center rounded-xl border border-black/15 px-7 text-xs font-bold uppercase tracking-[0.08em] text-[#111214] hover:bg-black/[0.03]"
+          className="btn-press inline-flex min-h-12 items-center rounded-xl border border-white/15 px-7 text-xs font-bold uppercase tracking-[0.08em] text-white hover:bg-white/[0.06]"
         >
           {secondaryCta}
         </Link>

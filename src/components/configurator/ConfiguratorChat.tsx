@@ -183,25 +183,25 @@ export default function ConfiguratorChat() {
   return (
     <section
       aria-labelledby="configurator-chat-title"
-      className="mb-6 overflow-hidden rounded-2xl border border-black/10 bg-white p-4 shadow-[0_14px_40px_rgba(25,23,20,0.04)] sm:p-6"
+      className="mb-6 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-4 shadow-[0_14px_40px_rgba(0,0,0,0.35)] sm:p-6"
     >
-      <div className="flex items-start gap-3 border-b border-black/10 pb-4">
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#e3262e]/[0.08] text-[#e3262e]">
+      <div className="flex items-start gap-3 border-b border-white/10 pb-4">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#e3262e]/[0.12] text-[#e3262e]">
           <BotIcon className="size-5" aria-hidden="true" />
         </span>
         <div>
           <div className="flex flex-wrap items-center gap-2">
             <h2
               id="configurator-chat-title"
-              className="font-heading text-xl font-bold text-[#111214]"
+              className="font-heading text-xl font-bold text-white"
             >
               AI Asistan
             </h2>
-            <span className="rounded-full border border-[#e3262e]/20 bg-[#e3262e]/[0.06] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[#c91f28]">
+            <span className="rounded-full border border-[#e3262e]/25 bg-[#e3262e]/[0.1] px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--red-hot)]">
               YAPAY ZEKÂ
             </span>
           </div>
-          <p className="mt-1 text-xs leading-5 text-black/50">
+          <p className="mt-1 text-xs leading-5 text-white/50">
             İnsan satış temsilcisi değildir. Gerçek tasarım adımlarınızı birlikte
             doldurur; son onay her zaman sizdedir.
           </p>
@@ -213,7 +213,7 @@ export default function ConfiguratorChat() {
         aria-live="polite"
       >
         {messages.length === 0 ? (
-          <div className="chat-msg-in rounded-xl border border-black/10 bg-[#f8f7f3] p-4 text-sm leading-6 text-black/60">
+          <div className="chat-msg-in rounded-xl border border-white/10 bg-white/[0.04] p-4 text-sm leading-6 text-white/60">
             “2021 BMW 3 Serisi için siyah taban, kırmızı kenar istiyorum” diye
             başlayabilirsiniz.
           </div>
@@ -230,8 +230,8 @@ export default function ConfiguratorChat() {
               key={message.id}
               className={`chat-msg-in max-w-[92%] rounded-2xl border px-4 py-3 text-sm leading-6 ${
                 message.role === "user"
-                  ? "ml-auto border-[#e3262e]/25 bg-[#e3262e]/[0.07] text-[#111214]"
-                  : "border-black/10 bg-[#f8f7f3] text-black/70"
+                  ? "ml-auto border-[#e3262e]/30 bg-[#e3262e]/[0.12] text-white"
+                  : "border-white/10 bg-white/[0.04] text-white/70"
               }`}
             >
               {text}
@@ -240,7 +240,7 @@ export default function ConfiguratorChat() {
         })}
 
         {isStreaming ? (
-          <p className="motion-reduce:animate-none animate-pulse text-xs font-semibold text-black/45">
+          <p className="motion-reduce:animate-none animate-pulse text-xs font-semibold text-white/45">
             AI Asistan düşünüyor…
           </p>
         ) : null}
@@ -249,13 +249,13 @@ export default function ConfiguratorChat() {
       {visibleError ? (
         <div
           role="alert"
-          className="chat-msg-in mt-4 flex flex-col gap-3 rounded-xl border border-[#e3262e]/25 bg-[#e3262e]/[0.06] p-3 text-sm text-black/70 sm:flex-row sm:items-center sm:justify-between"
+          className="chat-msg-in mt-4 flex flex-col gap-3 rounded-xl border border-[#e3262e]/30 bg-[#e3262e]/[0.1] p-3 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between"
         >
           <span>{visibleError}</span>
           <button
             type="button"
             onClick={() => void handleRetry()}
-            className="btn-press inline-flex items-center justify-center gap-2 rounded-lg border border-black/10 bg-white px-3 py-2 text-xs font-semibold text-[#111214]"
+            className="btn-press inline-flex items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.06] px-3 py-2 text-xs font-semibold text-white"
           >
             <RotateCcwIcon className="size-3.5" aria-hidden="true" />
             Yeniden dene
@@ -285,14 +285,14 @@ export default function ConfiguratorChat() {
           maxLength={2000}
           disabled={isStreaming}
           placeholder="Aracınızı veya istediğiniz tasarımı yazın…"
-          className="min-w-0 flex-1 rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-[#111214] placeholder:text-black/35 focus:border-[#e3262e] focus:outline-none focus:ring-2 focus:ring-[#e3262e]/10"
+          className="min-w-0 flex-1 rounded-xl border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder:text-white/50 focus:border-[#e3262e] focus:outline-none focus:ring-2 focus:ring-[#e3262e]/30"
         />
         {isStreaming ? (
           <button
             type="button"
             onClick={() => void handleStop()}
             aria-label="Yanıtı durdur"
-            className="btn-press flex size-12 items-center justify-center rounded-xl border border-black/10 bg-white text-[#111214]"
+            className="btn-press flex size-12 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] text-white"
           >
             <SquareIcon className="size-4" aria-hidden="true" />
           </button>

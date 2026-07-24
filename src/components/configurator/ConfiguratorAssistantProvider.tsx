@@ -26,6 +26,13 @@ import {
 
 type InitialConfiguration = Partial<VehicleDetails>;
 
+// Taşınan logo sayısını yalnızca geçerli değerlere ({0,1,2}) sabitler.
+// NaN / negatif / ondalık / aralık dışı her giriş 0'a düşer (fresh davranış).
+function sanitizeLogoCount(value: number | undefined): number {
+  const n = Number(value);
+  return [0, 1, 2].includes(n) ? n : 0;
+}
+
 type ConfiguratorAssistantContextValue = {
   vehicle: VehicleDetails;
   setVehicle: (vehicle: VehicleDetails) => void;
@@ -71,11 +78,13 @@ export function ConfiguratorAssistantProvider({
   initialConfiguration = {},
   initialFloor,
   initialEdge,
+  initialLogoCount,
 }: {
   children: ReactNode;
   initialConfiguration?: InitialConfiguration;
   initialFloor?: string;
   initialEdge?: string;
+  initialLogoCount?: number;
 }) {
   const [vehicle, setVehicle] = useState<VehicleDetails>({
     ...EMPTY_VEHICLE_DETAILS,
@@ -101,7 +110,9 @@ export function ConfiguratorAssistantProvider({
   const [heelPad, setHeelPad] = useState(false);
   const [trunkMat, setTrunkMat] = useState(false);
   const [quality, setQuality] = useState<"ithal" | "yerli">("ithal");
-  const [logoCount, setLogoCount] = useState(0);
+  const [logoCount, setLogoCount] = useState(() =>
+    sanitizeLogoCount(initialLogoCount)
+  );
   const [bagSize, setBagSize] = useState<BagSize>("none");
   const [floorTouched, setFloorTouched] = useState(!!initialFloor);
   const [edgeTouched, setEdgeTouched] = useState(!!initialEdge);

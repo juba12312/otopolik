@@ -29,20 +29,20 @@ export default function ColorPicker({
   return (
     <section>
       {showHeading && (
-        <h2 className="mb-4 flex items-center gap-3 font-heading text-2xl font-bold text-[#111214]">
+        <h2 className="mb-4 flex items-center gap-3 font-heading text-2xl font-bold text-white">
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e3262e] text-xs font-bold text-white">
             0{step}
           </span>
           {label}
-          <span className="ml-1 inline-flex items-center gap-2 text-sm font-normal normal-case tracking-normal text-black/65">
+          <span className="ml-1 inline-flex items-center gap-2 text-sm font-normal normal-case tracking-normal text-white/65">
             <span
               aria-hidden="true"
-              className="inline-block h-3 w-3 rounded-sm border border-black/20"
+              className="inline-block h-3 w-3 rounded-sm border border-white/25"
               style={{ backgroundColor: selected.hex }}
             />
             {selected.name}
-            <span className="text-black/30">·</span>
-            <span className="text-black/45">{selected.hex.toUpperCase()}</span>
+            <span className="text-white/30">·</span>
+            <span className="text-white/45">{selected.hex.toUpperCase()}</span>
           </span>
         </h2>
       )}
@@ -65,14 +65,14 @@ export default function ColorPicker({
               whileTap={{ scale: 0.92 }}
               className={`group/color relative h-12 w-12 rounded-full border-2 transition-all duration-300 ease-out focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e3262e] ${
                 isActive
-                  ? "border-[#e3262e] shadow-[0_0_0_4px_rgba(227,38,46,0.12)]"
-                  : "border-black/10 hover:border-black/30"
+                  ? "border-[#e3262e] shadow-[0_0_0_4px_rgba(227,38,46,0.2)]"
+                  : "border-white/15 hover:border-white/40"
               }`}
               style={{
                 backgroundColor: c.hex,
                 borderColor: isActive
                   ? "#e3262e"
-                  : "rgba(17, 18, 20, 0.12)",
+                  : "rgba(255, 255, 255, 0.15)",
               }}
             >
               {isActive && (

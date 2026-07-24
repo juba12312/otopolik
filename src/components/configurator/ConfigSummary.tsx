@@ -47,19 +47,19 @@ export default function ConfigSummary({
   return (
     <section
       aria-label="Sipariş özeti"
-      className="rounded-2xl border border-black/10 bg-white p-5 shadow-[0_14px_40px_rgba(25,23,20,0.05)] sm:p-6"
+      className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 shadow-[0_14px_40px_rgba(0,0,0,0.35)] sm:p-6"
     >
       <div className="flex items-center justify-between gap-3 sm:items-start">
         <div className="min-w-0">
-          <p className="hidden text-[11px] font-bold uppercase tracking-[0.16em] text-black/45 sm:block">Tasarımınız</p>
-          <p className="truncate text-sm font-semibold text-[#111214] sm:mt-1">
+          <p className="hidden text-[11px] font-bold uppercase tracking-[0.16em] text-white/45 sm:block">Tasarımınız</p>
+          <p className="truncate text-sm font-semibold text-white sm:mt-1">
             {vehicleLabel || "Araç seçilmedi"}
           </p>
-          <p className="truncate text-xs text-black/50">{configSummary}</p>
+          <p className="truncate text-xs text-white/50">{configSummary}</p>
         </div>
         <div className="shrink-0 text-right">
-          <p className="hidden text-[11px] font-bold uppercase tracking-[0.16em] text-black/45 sm:block">Toplam</p>
-          <p className="text-2xl font-bold text-[#111214] sm:text-3xl">
+          <p className="hidden text-[11px] font-bold uppercase tracking-[0.16em] text-white/45 sm:block">Toplam</p>
+          <p className="text-2xl font-bold text-white sm:text-3xl">
             {canAdd ? animatedPrice : "—"}
           </p>
         </div>
@@ -121,13 +121,13 @@ export default function ConfigSummary({
         href={whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-3 hidden min-h-11 w-full items-center justify-center gap-1 text-sm font-semibold text-black/50 hover:text-[#111214] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e3262e] sm:inline-flex"
+        className="mt-3 hidden min-h-11 w-full items-center justify-center gap-1 text-sm font-semibold text-white/50 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e3262e] sm:inline-flex"
       >
         Kararsız mısınız? Tasarımı WhatsApp&apos;tan danışın
         <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
       </a>
       {!canAdd && (
-        <p className="mt-3 rounded-xl border border-dashed border-black/15 bg-[#f8f7f3] px-3 py-2 text-center text-xs text-black/50">
+        <p className="mt-3 rounded-xl border border-dashed border-white/15 bg-white/[0.04] px-3 py-2 text-center text-xs text-white/50">
           Sepete eklemek için önce marka ve modelinizi seçin.
         </p>
       )}
