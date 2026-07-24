@@ -37,11 +37,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   return (
     <CartProvider>
       <SmoothScroll />
-      <div
-        className={`premium-site flex min-h-screen flex-col ${
-          isHome ? "showroom-home" : ""
-        }`}
-      >
+      <div className="premium-site flex min-h-screen flex-col">
         <a
           href="#main-content"
           onClick={focusMainContent}
