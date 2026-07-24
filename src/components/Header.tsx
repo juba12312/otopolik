@@ -39,12 +39,6 @@ export default function Header() {
   const { totalItems, openDrawer } = useCart();
   const settings = useStoreSettings();
   const pathname = usePathname();
-  const isHome = pathname === "/";
-  const isLight =
-    isHome ||
-    pathname === "/olusturucu" ||
-    pathname === "/odeme" ||
-    pathname === "/tesekkurler";
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -136,11 +130,7 @@ export default function Header() {
     <header className="site-header sticky top-0 z-50">
       <div
         className={`border-b transition-[background,border-color,box-shadow] duration-500 ${
-          isLight
-            ? scrolled
-              ? "border-black/10 bg-[#f5f4ef]/96 shadow-sm backdrop-blur-xl"
-              : "border-black/8 bg-[#f5f4ef]/94 backdrop-blur-xl"
-            : scrolled
+          scrolled
             ? "bg-black/85 backdrop-blur-2xl border-white/[0.08]"
             : "bg-gradient-to-b from-black/60 to-transparent border-transparent"
         }`}
@@ -152,7 +142,7 @@ export default function Header() {
             <Logo
               variant="header"
               ariaLabel="OTO POLİK ana sayfa"
-              className={isLight ? "text-[#111214]" : "text-white"}
+              className="text-white"
             />
 
             <nav
@@ -168,12 +158,8 @@ export default function Header() {
                     aria-current={active ? "page" : undefined}
                     className={`relative inline-flex min-h-9 items-center text-sm font-semibold tracking-wide transition-colors ${
                       active
-                        ? isLight
-                          ? "text-[#111214]"
-                          : "text-white"
-                        : isLight
-                          ? "text-black/58 hover:text-black"
-                          : "text-white/60 hover:text-white"
+                        ? "text-white"
+                        : "text-white/60 hover:text-white"
                     }`}
                   >
                     {link.label}
@@ -187,21 +173,13 @@ export default function Header() {
                 type="button"
                 onClick={() => setSearchOpen(true)}
                 aria-label="Araç veya ürün ara"
-                className={`hidden h-10 w-10 items-center justify-center rounded-full border border-transparent transition-all sm:inline-flex ${
-                  isLight
-                    ? "text-black/65 hover:border-black/10 hover:bg-black/[0.04] hover:text-black"
-                    : "text-white/65 hover:border-white/10 hover:bg-white/[0.06] hover:text-white"
-                }`}
+                className="hidden h-10 w-10 items-center justify-center rounded-full border border-transparent transition-all sm:inline-flex text-white/65 hover:border-white/10 hover:bg-white/[0.06] hover:text-white"
               >
                 <SearchIcon className="h-[18px] w-[18px]" aria-hidden="true" />
               </button>
               <a
                 href={`tel:${settings.phoneDisplay.replace(/\s/g, "")}`}
-                className={`spec-value hidden min-h-10 items-center gap-2 rounded-full px-3 py-2 text-xs font-medium transition-colors lg:flex ${
-                  isLight
-                    ? "text-black/65 hover:text-black"
-                    : "text-white/70 hover:text-white"
-                }`}
+                className="spec-value hidden min-h-10 items-center gap-2 rounded-full px-3 py-2 text-xs font-medium transition-colors lg:flex text-white/70 hover:text-white"
               >
                 <PhoneIcon className="h-4 w-4" aria-hidden="true" />
                 <span className="hidden xl:inline">{settings.phoneDisplay}</span>
@@ -210,11 +188,7 @@ export default function Header() {
                 type="button"
                 onClick={openDrawer}
                 aria-label={totalItems > 0 ? `Sepetim, ${totalItems} ürün` : "Sepetim"}
-                className={`btn-press relative flex h-10 items-center justify-center gap-2 rounded-xl px-3 text-[11px] font-bold uppercase tracking-[0.12em] sm:px-4 ${
-                  isLight
-                    ? "bg-[#e3262e] text-white hover:bg-[#c91f28]"
-                    : "btn-light-rich text-background"
-                }`}
+                className="btn-press btn-light-rich relative flex h-10 items-center justify-center gap-2 rounded-xl px-3 text-[11px] font-bold uppercase tracking-[0.12em] text-background sm:px-4"
               >
                 <ShoppingBagIcon className="h-4 w-4" aria-hidden="true" />
                 <span className="hidden sm:inline">Sepet</span>
@@ -227,11 +201,7 @@ export default function Header() {
               <button
                 ref={menuButtonRef}
                 type="button"
-                className={`inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors lg:hidden ${
-                  isLight
-                    ? "text-black hover:bg-black/[0.05]"
-                    : "text-white hover:bg-white/[0.06]"
-                }`}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full transition-colors lg:hidden text-white hover:bg-white/[0.06]"
                 onClick={() => setMenuOpen((open) => !open)}
                 aria-label={menuOpen ? "Menüyü kapat" : "Menüyü aç"}
                 aria-expanded={menuOpen}
@@ -256,29 +226,13 @@ export default function Header() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="mobile-menu-title"
-          className={`absolute inset-x-0 top-full px-4 py-4 shadow-2xl backdrop-blur-2xl lg:hidden ${
-            isLight
-              ? "border-t border-black/8 bg-[#f5f4ef]/98"
-              : "border-t border-white/[0.06] bg-background/96"
-          }`}
+          className="absolute inset-x-0 top-full px-4 py-4 shadow-2xl backdrop-blur-2xl lg:hidden border-t border-white/[0.06] bg-background/96"
         >
-          <div
-            className={`mx-auto max-h-[calc(100vh-8rem)] max-w-screen-2xl overflow-y-auto overscroll-contain rounded-2xl border p-2 2xl:px-8 ${
-              isLight
-                ? "border-black/10 bg-white shadow-[0_18px_50px_rgba(20,18,15,0.12)]"
-                : "mac-glass border-white/[0.08] bg-[#0b0b0b]/95"
-            }`}
-          >
-            <div
-              className={`flex min-h-12 items-center justify-between border-b px-3 ${
-                isLight ? "border-black/8" : "border-white/[0.06]"
-              }`}
-            >
+          <div className="mac-glass mx-auto max-h-[calc(100vh-8rem)] max-w-screen-2xl overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.08] bg-[#0b0b0b]/95 p-2 2xl:px-8">
+            <div className="flex min-h-12 items-center justify-between border-b border-white/[0.06] px-3">
               <h2
                 id="mobile-menu-title"
-                className={`font-heading text-sm font-semibold uppercase tracking-[0.14em] ${
-                  isLight ? "text-[#111214]" : "text-white"
-                }`}
+                className="font-heading text-sm font-semibold uppercase tracking-[0.14em] text-white"
               >
                 Menü
               </h2>
@@ -286,11 +240,7 @@ export default function Header() {
                 type="button"
                 onClick={() => setMenuOpen(false)}
                 aria-label="Mobil menüyü kapat"
-                className={`inline-flex h-11 w-11 items-center justify-center rounded-full ${
-                  isLight
-                    ? "text-black/60 hover:bg-black/[0.05] hover:text-black"
-                    : "text-white/70 hover:bg-white/[0.06] hover:text-white"
-                }`}
+                className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white/70 hover:bg-white/[0.06] hover:text-white"
               >
                 <XIcon className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -301,16 +251,10 @@ export default function Header() {
                 setMenuOpen(false);
                 setSearchOpen(true);
               }}
-              className={`flex min-h-12 w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold ${
-                isLight
-                  ? "text-[#111214] hover:bg-black/[0.04]"
-                  : "text-white hover:bg-white/[0.05]"
-              }`}
+              className="flex min-h-12 w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-white hover:bg-white/[0.05]"
             >
               <SearchIcon
-                className={`h-4 w-4 ${
-                  isLight ? "text-black/60" : "text-white/80"
-                }`}
+                className="h-4 w-4 text-white/80"
                 aria-hidden="true"
               />
               Araç veya ürün ara
@@ -325,12 +269,8 @@ export default function Header() {
                     aria-current={active ? "page" : undefined}
                     className={`flex min-h-12 items-center rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
                       active
-                        ? isLight
-                          ? "bg-black/[0.06] text-[#111214]"
-                          : "bg-white/[0.08] text-white"
-                        : isLight
-                          ? "text-black/65 hover:bg-black/[0.04] hover:text-black"
-                          : "text-white/75 hover:bg-white/[0.04] hover:text-white"
+                        ? "bg-white/[0.08] text-white"
+                        : "text-white/75 hover:bg-white/[0.04] hover:text-white"
                     }`}
                   >
                     {link.label}
@@ -340,16 +280,10 @@ export default function Header() {
             </nav>
             <a
               href={`tel:${settings.phoneDisplay.replace(/\s/g, "")}`}
-              className={`mt-1 flex min-h-12 items-center gap-3 border-t px-4 py-3 text-sm ${
-                isLight
-                  ? "border-black/8 text-black/60"
-                  : "border-white/8 text-white/60"
-              }`}
+              className="mt-1 flex min-h-12 items-center gap-3 border-t px-4 py-3 text-sm border-white/8 text-white/60"
             >
               <PhoneIcon
-                className={`h-4 w-4 ${
-                  isLight ? "text-black/60" : "text-white/80"
-                }`}
+                className="h-4 w-4 text-white/80"
                 aria-hidden="true"
               />
               {settings.phoneDisplay}

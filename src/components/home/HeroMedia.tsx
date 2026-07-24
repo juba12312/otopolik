@@ -1,98 +1,77 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { PauseIcon, PlayIcon } from "lucide-react";
 
 /**
- * Hero arka plan videosu (lüks sedan kabin / paspas).
- * Chrome/Safari autoplay için muted + playsInline property şart.
- * prefers-reduced-motion UI animasyonlarını keser; sessiz dekoratif
- * hero videosunu engellemez (Windows'ta sık açık kalır).
+ * Hero arka planı — 3 koyu görselin yumuşak geçişli dönüşümü.
+ * ~5sn'de bir otomatik geçer, fare üzerine gelince durur, 01·02·03
+ * göstergeleriyle elle geçilir. prefers-reduced-motion'da dönme yok:
+ * ilk kare sabit kalır.
  */
+const SLIDES = [
+  "/media/hero-poster.jpg",
+  "/media/eva_mat_pedestal.jpg",
+  "/media/real-eva-black-detail.jpg",
+] as const;
+
+const INTERVAL = 5000;
+
 export default function HeroMedia() {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [failed, setFailed] = useState(false);
-  const [playing, setPlaying] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    
-    // Ensure video properties for autoplay are set
-    video.muted = true;
-    
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise
-        .then(() => setPlaying(true))
-        .catch(() => {
-          // Autoplay was prevented
-          setPlaying(false);
-        });
-    }
-  }, []);
+    if (paused) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-  const togglePlay = () => {
-    const video = videoRef.current;
-    if (!video || failed) return;
-    if (video.paused) {
-      video.muted = true;
-      void video
-        .play()
-        .then(() => setPlaying(true))
-        .catch(() => undefined);
-    } else {
-      video.pause();
-      setPlaying(false);
-    }
-  };
+    const timer = window.setInterval(() => {
+      setIndex((current) => (current + 1) % SLIDES.length);
+    }, INTERVAL);
+
+    return () => window.clearInterval(timer);
+  }, [paused]);
 
   return (
-    <div className="absolute inset-0 overflow-hidden bg-black">
-      <Image
-        src="/media/hero-poster.jpg"
-        alt=""
-        aria-hidden="true"
-        priority
-        width={1920}
-        height={1080}
-        className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
-          failed || !playing ? "opacity-90" : "opacity-0"
-        }`}
-      />
-      <video
-        ref={videoRef}
-        src="/media/hero-video.mp4?v=2"
-        poster="/media/hero-poster.jpg?v=2"
-        muted
-        loop
-        playsInline
-        autoPlay
-        preload="auto"
-        tabIndex={-1}
-        aria-hidden="true"
-        onPlay={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onError={() => setFailed(true)}
-        className={`hero-media-video absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ${
-          failed ? "opacity-0" : "opacity-90"
-        }`}
-      />
-      {!failed ? (
-        <button
-          type="button"
-          onClick={togglePlay}
-          className="absolute bottom-4 right-4 z-20 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/35 bg-black/55 text-white backdrop-blur-sm transition hover:border-white/70 hover:bg-black/70 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          aria-label={playing ? "Videoyu duraklat" : "Videoyu oynat"}
-        >
-          {playing ? (
-            <PauseIcon className="h-4 w-4" aria-hidden="true" />
-          ) : (
-            <PlayIcon className="h-4 w-4 fill-current" aria-hidden="true" />
-          )}
-        </button>
-      ) : null}
+    <div
+      className="absolute inset-0 overflow-hidden bg-black"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {SLIDES.map((src, i) => (
+        <Image
+          key={src}
+          src={src}
+          alt=""
+          aria-hidden="true"
+          fill
+          priority={i === 0}
+          sizes="100vw"
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-[1200ms] ease-out ${
+            i === index ? "opacity-100" : "opacity-0"
+          }`}
+        />
+      ))}
+
+      {/* Elle geçiş göstergesi — 01 · 02 · 03 */}
+      <div className="absolute bottom-5 right-5 z-20 flex items-center gap-3 sm:bottom-6 sm:right-8">
+        {SLIDES.map((src, i) => (
+          <button
+            key={src}
+            type="button"
+            onClick={() => setIndex(i)}
+            aria-label={`${i + 1}. görsele geç`}
+            aria-current={i === index ? "true" : undefined}
+            className={`spec-value text-[11px] font-bold tracking-[0.22em] transition-colors ${
+              i === index
+                ? "text-white"
+                : "text-white/40 hover:text-white/75"
+            }`}
+          >
+            {String(i + 1).padStart(2, "0")}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

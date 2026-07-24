@@ -29,11 +29,6 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   };
 
   const isHome = pathname === "/";
-  const usesLightChrome =
-    isHome ||
-    pathname === "/olusturucu" ||
-    pathname === "/odeme" ||
-    pathname === "/tesekkurler";
 
   if (isAdminRoute) {
     return children;
@@ -42,11 +37,7 @@ export default function SiteChrome({ children }: { children: React.ReactNode }) 
   return (
     <CartProvider>
       <SmoothScroll />
-      <div
-        className={`premium-site flex min-h-screen flex-col ${
-          usesLightChrome ? "light-storefront" : ""
-        } ${isHome ? "showroom-home" : ""}`}
-      >
+      <div className="premium-site flex min-h-screen flex-col">
         <a
           href="#main-content"
           onClick={focusMainContent}

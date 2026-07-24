@@ -26,7 +26,7 @@ export default function VehicleSelector({
     <section aria-labelledby="configurator-vehicle-title">
       <h2
         id="configurator-vehicle-title"
-        className="mb-6 flex items-center gap-3 font-heading text-2xl font-bold text-[#111214]"
+        className="mb-6 flex items-center gap-3 font-heading text-2xl font-bold text-white"
       >
         <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#e3262e] text-xs font-bold text-white">
           01
@@ -54,12 +54,12 @@ export default function VehicleSelector({
         idPrefix="configurator-vehicle"
         showError={showError}
         className="mt-4"
-        tone="light"
+        tone="dark"
       />
 
       <p
         aria-live="polite"
-        className="mt-3 text-xs font-medium text-black/50"
+        className="mt-3 text-xs font-medium text-white/50"
       >
         {complete
           ? "Araç bilgileri tamamlandı. Şimdi taban ve kenar rengini belirleyin."

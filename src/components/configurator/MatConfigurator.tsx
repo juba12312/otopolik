@@ -167,7 +167,7 @@ export default function MatConfigurator({
               className={`min-h-12 rounded-xl border px-1 text-[10px] font-bold uppercase tracking-wider transition-colors ${
                 active
                   ? "border-[#e3262e] bg-[#e3262e] text-white"
-                  : "border-black/10 bg-white text-black/55"
+                  : "border-white/10 bg-white/[0.03] text-white/55"
               } disabled:cursor-not-allowed disabled:opacity-35`}
             >
               <span className="block text-xs">{String(step).padStart(2, "0")}</span>
@@ -177,7 +177,7 @@ export default function MatConfigurator({
         })}
       </nav>
       <div className="grid min-w-0 max-w-full gap-6 lg:grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] lg:gap-8">
-      <div className={`min-w-0 max-w-full rounded-2xl border border-black/10 bg-white p-5 shadow-[0_14px_40px_rgba(25,23,20,0.045)] sm:p-6 lg:col-start-2 lg:row-start-1 ${mobileStep === 1 ? "block" : "hidden lg:block"}`}>
+      <div className={`min-w-0 max-w-full rounded-2xl border border-white/10 bg-white/[0.03] p-5 shadow-[0_14px_40px_rgba(25,23,20,0.045)] sm:p-6 lg:col-start-2 lg:row-start-1 ${mobileStep === 1 ? "block" : "hidden lg:block"}`}>
         {showHeroHandoffBand ? <HeroHandoffBand vehicle={vehicle} /> : null}
         <VehicleSelector
           value={vehicle}
@@ -189,7 +189,7 @@ export default function MatConfigurator({
 
       {/* Gerçek ürün görünümü */}
       <div className={`min-w-0 max-w-full lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-28 lg:self-start ${mobileStep === 3 ? "block" : "hidden lg:block"}`}>
-        <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_18px_55px_rgba(25,23,20,0.08)]">
+        <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] shadow-[0_18px_55px_rgba(25,23,20,0.08)]">
           {/* View Mode Toggle Switcher */}
           <div className="absolute right-4 top-4 z-30 flex rounded-full border border-white/5 bg-black/60 p-1 backdrop-blur-md">
             <button
@@ -260,7 +260,7 @@ export default function MatConfigurator({
             </p>
           </div>
         </div>
-        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-black/55">
+        <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-white/55">
           <span className="inline-flex items-center gap-1.5">
             <PaletteIcon className="h-3.5 w-3.5 text-[#e3262e]" aria-hidden="true" />
             {FLOOR_COLORS.length * EDGE_COLORS.length} üretilebilir kombinasyon
@@ -276,9 +276,9 @@ export default function MatConfigurator({
         </div>
 
         {/* Gerçek ürün uygulama fotoğrafları / videoları */}
-        <div className="mt-6 border-t border-black/10 pt-5">
+        <div className="mt-6 border-t border-white/10 pt-5">
           <div className="flex items-center justify-between mb-4">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-[#111214]">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-white">
               Gerçek Uygulama Örnekleri
             </h3>
           </div>
@@ -289,7 +289,7 @@ export default function MatConfigurator({
                 type="button"
                 onClick={() => setSelectedGalleryIndex(idx)}
                 aria-label={`Uygulama örneğini büyüt, görsel ${idx + 1}`}
-                className="relative h-20 w-16 flex-shrink-0 cursor-pointer overflow-hidden rounded-lg border border-black/10 bg-white transition-all duration-300 hover:border-black/25 active:scale-95"
+                className="relative h-20 w-16 flex-shrink-0 cursor-pointer overflow-hidden rounded-lg border border-white/10 bg-white/[0.03] transition-all duration-300 hover:border-white/25 active:scale-95"
               >
                 {item.type === "photo" ? (
                   <Image
@@ -323,8 +323,8 @@ export default function MatConfigurator({
       {/* Seçenekler */}
       <div className="min-w-0 max-w-full space-y-5 lg:col-start-2 lg:row-start-2">
         {/* Kalite Seçimi */}
-        <section className={`space-y-4 rounded-2xl border border-black/10 bg-white p-5 shadow-[0_14px_40px_rgba(25,23,20,0.04)] sm:p-6 ${mobileStep === 2 ? "block" : "hidden lg:block"}`}>
-          <h2 className="flex items-baseline gap-3 font-heading text-2xl font-bold text-[#111214]">
+        <section className={`space-y-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 shadow-[0_14px_40px_rgba(25,23,20,0.04)] sm:p-6 ${mobileStep === 2 ? "block" : "hidden lg:block"}`}>
+          <h2 className="flex items-baseline gap-3 font-heading text-2xl font-bold text-white">
             <span className="text-sm font-bold text-[#e3262e]">02</span>
             Kalite Seçimi
           </h2>
@@ -336,22 +336,22 @@ export default function MatConfigurator({
               aria-pressed={quality === "ithal"}
               style={{
                 borderColor:
-                  quality === "ithal" ? "#e3262e" : "rgba(17, 18, 20, 0.1)",
+                  quality === "ithal" ? "#e3262e" : "rgba(255, 255, 255, 0.15)",
               }}
               whileHover={{ y: -2, scale: 1.01 }}
               whileTap={{ scale: 0.99 }}
               className={`flex flex-col p-5 rounded-2xl border text-left relative overflow-hidden group cursor-pointer transition-colors duration-300 ${
                 quality === "ithal"
-                  ? "border-[#e3262e] bg-[#e3262e]/[0.055] text-[#111214] shadow-[0_0_0_3px_rgba(227,38,46,0.08)]"
-                  : "border-black/10 bg-[#f8f7f3] text-[#111214] hover:border-black/20 hover:bg-white"
+                  ? "border-[#e3262e] bg-[#e3262e]/[0.12] text-white shadow-[0_0_0_3px_rgba(227,38,46,0.18)]"
+                  : "border-white/10 bg-white/[0.04] text-white hover:border-white/25 hover:bg-white/[0.06]"
               }`}
             >
               <div className="absolute right-0 top-0 rounded-bl-xl bg-[#e3262e]/[0.07] p-2.5 text-[8px] font-bold uppercase tracking-widest text-[#e3262e]">İthal Sınıfı</div>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-black/45">İTHAL KALİTE</span>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-white/45">İTHAL KALİTE</span>
               <span className="mt-2.5 text-2xl font-extrabold tracking-tight">
                 {formatPrice(MAT_PRICING.basePrice)}
               </span>
-              <span className="mt-2.5 text-[11px] leading-relaxed text-black/55">
+              <span className="mt-2.5 text-[11px] leading-relaxed text-white/55">
                 Derin hücreli EVA malzeme ve yoğun kullanıma uygun dayanıklı yapı.
               </span>
             </motion.button>
@@ -362,22 +362,22 @@ export default function MatConfigurator({
               aria-pressed={quality === "yerli"}
               style={{
                 borderColor:
-                  quality === "yerli" ? "#e3262e" : "rgba(17, 18, 20, 0.1)",
+                  quality === "yerli" ? "#e3262e" : "rgba(255, 255, 255, 0.15)",
               }}
               whileHover={{ y: -2, scale: 1.01 }}
               whileTap={{ scale: 0.99 }}
               className={`flex flex-col p-5 rounded-2xl border text-left relative overflow-hidden group cursor-pointer transition-colors duration-300 ${
                 quality === "yerli"
-                  ? "border-[#e3262e] bg-[#e3262e]/[0.055] text-[#111214] shadow-[0_0_0_3px_rgba(227,38,46,0.08)]"
-                  : "border-black/10 bg-[#f8f7f3] text-[#111214] hover:border-black/20 hover:bg-white"
+                  ? "border-[#e3262e] bg-[#e3262e]/[0.12] text-white shadow-[0_0_0_3px_rgba(227,38,46,0.18)]"
+                  : "border-white/10 bg-white/[0.04] text-white hover:border-white/25 hover:bg-white/[0.06]"
               }`}
             >
-              <div className="absolute right-0 top-0 rounded-bl-xl bg-black/[0.035] p-2.5 text-[8px] font-bold uppercase tracking-widest text-black/45">Premium Yerli</div>
-              <span className="text-[10px] font-bold uppercase tracking-widest text-black/45">YERLİ KALİTE</span>
+              <div className="absolute right-0 top-0 rounded-bl-xl bg-white/[0.06] p-2.5 text-[8px] font-bold uppercase tracking-widest text-white/45">Premium Yerli</div>
+              <span className="text-[10px] font-bold uppercase tracking-widest text-white/45">YERLİ KALİTE</span>
               <span className="mt-2.5 text-2xl font-extrabold tracking-tight">
                 {formatPrice(MAT_PRICING.yerliBasePrice)}
               </span>
-              <span className="mt-2.5 text-[11px] leading-relaxed text-black/55">
+              <span className="mt-2.5 text-[11px] leading-relaxed text-white/55">
                 Yüksek kaliteli yerli üretim, şık kenar biyeleri ve dayanıklı yapısı.
               </span>
             </motion.button>
@@ -385,19 +385,19 @@ export default function MatConfigurator({
         </section>
 
         {/* Merged Color Section (Taban + Kenar) */}
-        <section className={`space-y-4 rounded-2xl border border-black/10 bg-white p-5 shadow-[0_14px_40px_rgba(25,23,20,0.04)] sm:p-6 ${mobileStep === 3 ? "block" : "hidden lg:block"}`}>
-          <h2 className="flex items-baseline gap-3 font-heading text-2xl font-bold text-[#111214]">
+        <section className={`space-y-4 rounded-2xl border border-white/10 bg-white/[0.03] p-5 shadow-[0_14px_40px_rgba(25,23,20,0.04)] sm:p-6 ${mobileStep === 3 ? "block" : "hidden lg:block"}`}>
+          <h2 className="flex items-baseline gap-3 font-heading text-2xl font-bold text-white">
             <span className="text-sm font-bold text-[#e3262e]">03</span>
             Renkler
           </h2>
           <div className="space-y-6 pt-2">
             <div>
               <div className="flex items-center justify-between mb-3">
-                <span className="border-l-2 border-[#e3262e] pl-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#111214]">Taban Rengi</span>
-                <span className="inline-flex items-center gap-2 text-xs font-normal normal-case tracking-normal text-black/65">
+                <span className="border-l-2 border-[#e3262e] pl-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white">Taban Rengi</span>
+                <span className="inline-flex items-center gap-2 text-xs font-normal normal-case tracking-normal text-white/65">
                   <span
                     aria-hidden="true"
-                    className="inline-block h-3 w-3 rounded-sm border border-black/20"
+                    className="inline-block h-3 w-3 rounded-sm border border-white/25"
                     style={{ backgroundColor: floor.hex }}
                   />
                   {floor.name}
@@ -411,13 +411,13 @@ export default function MatConfigurator({
                 showHeading={false}
               />
             </div>
-            <div className="border-t border-black/10 pt-6">
+            <div className="border-t border-white/10 pt-6">
               <div className="flex items-center justify-between mb-3">
-                <span className="border-l-2 border-[#e3262e] pl-3 text-[11px] font-bold uppercase tracking-[0.16em] text-[#111214]">Kenar (Overlok) Rengi</span>
-                <span className="inline-flex items-center gap-2 text-xs font-normal normal-case tracking-normal text-black/65">
+                <span className="border-l-2 border-[#e3262e] pl-3 text-[11px] font-bold uppercase tracking-[0.16em] text-white">Kenar (Overlok) Rengi</span>
+                <span className="inline-flex items-center gap-2 text-xs font-normal normal-case tracking-normal text-white/65">
                   <span
                     aria-hidden="true"
-                    className="inline-block h-3 w-3 rounded-sm border border-black/20"
+                    className="inline-block h-3 w-3 rounded-sm border border-white/25"
                     style={{ backgroundColor: edge.hex }}
                   />
                   {edge.name}
@@ -435,12 +435,12 @@ export default function MatConfigurator({
         </section>
 
         {/* Collapsed Extras Accordion */}
-        <section className={`overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_14px_40px_rgba(25,23,20,0.04)] ${mobileStep === 4 ? "block" : "hidden lg:block"}`}>
+        <section className={`overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] shadow-[0_14px_40px_rgba(25,23,20,0.04)] ${mobileStep === 4 ? "block" : "hidden lg:block"}`}>
           <button
             type="button"
             data-testid="extras-toggle"
             onClick={() => setExtrasExpanded(!extrasExpanded)}
-            className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 font-heading text-2xl font-bold text-[#111214] outline-none transition-colors hover:bg-black/[0.025] sm:p-6"
+            className="flex w-full cursor-pointer items-center justify-between gap-4 p-5 font-heading text-2xl font-bold text-white outline-none transition-colors hover:bg-white/[0.04] sm:p-6"
             aria-expanded={extrasExpanded}
           >
             <span className="flex flex-col gap-1.5 text-left">
@@ -449,7 +449,7 @@ export default function MatConfigurator({
                 <span>Ekstralar ve Çantalar</span>
               </span>
               {!extrasExpanded && (
-                <span className="text-xs font-normal normal-case tracking-normal text-black/50">
+                <span className="text-xs font-normal normal-case tracking-normal text-white/50">
                   Topukluk, logo, bagaj paspası, bagaj çantası
                 </span>
               )}
@@ -467,7 +467,7 @@ export default function MatConfigurator({
                 transition={{ duration: 0.3, ease: "easeInOut" }}
                 className="overflow-hidden"
               >
-                <div className="border-t border-black/10 px-5 pb-5 pt-5 sm:px-6 sm:pb-6">
+                <div className="border-t border-white/10 px-5 pb-5 pt-5 sm:px-6 sm:pb-6">
                   <ExtrasSelector
                     heelPad={heelPad}
                     trunkMat={trunkMat}
@@ -488,9 +488,9 @@ export default function MatConfigurator({
         </section>
 
         {/* Material Tech Highlight */}
-        <section className={`relative overflow-hidden rounded-2xl border border-black/10 bg-white p-5 ${mobileStep === 4 ? "block" : "hidden lg:block"}`}>
+        <section className={`relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.03] p-5 ${mobileStep === 4 ? "block" : "hidden lg:block"}`}>
           <div className="flex items-start gap-4">
-            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-black/10">
+            <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl border border-white/10">
               <Image
                 src="/media/real-eva-cargo-detail.jpg"
                 alt="3D Hücre Yapısı"
@@ -500,11 +500,11 @@ export default function MatConfigurator({
               />
             </div>
             <div>
-              <h3 className="flex items-center gap-2 font-heading text-sm font-bold tracking-wider text-[#111214]">
+              <h3 className="flex items-center gap-2 font-heading text-sm font-bold tracking-wider text-white">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--brand-red)]" />
                 Derin EVA Hücre Yapısı
               </h3>
-              <p className="mt-1.5 text-[11px] leading-relaxed text-black/55">
+              <p className="mt-1.5 text-[11px] leading-relaxed text-white/55">
                 Derin hücreler su, kum ve çamurun yüzeyde dağılmasını azaltmaya yardımcı olur; paspas çıkarılarak kolayca temizlenebilir.
               </p>
             </div>
@@ -532,15 +532,15 @@ export default function MatConfigurator({
       )}
 
       {/* Mobile Sticky Bottom Price/CTA Bar */}
-      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-black/10 bg-white/95 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-12px_35px_rgba(25,23,20,0.1)] backdrop-blur-xl lg:hidden">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-[#0b0b0b]/95 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] shadow-[0_-12px_35px_rgba(0,0,0,0.5)] backdrop-blur-xl lg:hidden">
         <div className="mx-auto flex max-w-xl items-center justify-between gap-4">
           <div>
-            <span className="mb-0.5 block text-[10px] font-bold uppercase tracking-[0.14em] text-black/45">Toplam</span>
-            <span className="text-xl font-bold text-[#111214]">
+            <span className="mb-0.5 block text-[10px] font-bold uppercase tracking-[0.14em] text-white/45">Toplam</span>
+            <span className="text-xl font-bold text-white">
               {canAdd ? formatPrice(totalPrice) : "—"}
             </span>
             {!canAdd && (
-              <span className="mt-0.5 block text-[10px] text-black/45">Araç seçin</span>
+              <span className="mt-0.5 block text-[10px] text-white/45">Araç seçin</span>
             )}
           </div>
           <button

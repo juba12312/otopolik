@@ -99,20 +99,20 @@ export default function VehicleMatchInput({ onResolved }: Props) {
   }
 
   return (
-    <div className="mt-5 rounded-xl border border-black/10 bg-[#f8f7f3] p-4 sm:p-5">
+    <div className="mt-5 rounded-xl border border-white/10 bg-white/[0.03] p-4 sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#e3262e]">
             Hızlı eşleştirme
           </p>
-          <h3 className="mt-1 font-heading text-lg font-bold text-[#111214]">
+          <h3 className="mt-1 font-heading text-lg font-bold text-white">
             Araç metniyle bul
           </h3>
-          <p className="mt-1 text-xs leading-5 text-black/50">
+          <p className="mt-1 text-xs leading-5 text-white/50">
             Günlük yazın; eşleşen katalog aracını alanlara aktaralım.
           </p>
         </div>
-        <span className="rounded-full border border-[#e3262e]/20 bg-[#e3262e]/[0.07] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#c91f28]">
+        <span className="rounded-full border border-[#e3262e]/25 bg-[#e3262e]/[0.1] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[var(--red-hot)]">
           Akıllı bul
         </span>
       </div>
@@ -130,7 +130,7 @@ export default function VehicleMatchInput({ onResolved }: Props) {
           onChange={(event) => setQuery(event.target.value)}
           maxLength={200}
           placeholder="Örn. 2019 Passat variant veya 19 model Egea"
-          className="min-h-12 flex-1 rounded-xl border border-black/10 bg-white px-4 py-3 text-sm text-[#111214] placeholder:text-black/35 focus:border-[#e3262e] focus:outline-none focus:ring-2 focus:ring-[#e3262e]/10"
+          className="min-h-12 flex-1 rounded-xl border border-white/15 bg-black/40 px-4 py-3 text-sm text-white placeholder:text-white/50 focus:border-[#e3262e] focus:outline-none focus:ring-2 focus:ring-[#e3262e]/30"
         />
         <button
           type="submit"
@@ -144,7 +144,7 @@ export default function VehicleMatchInput({ onResolved }: Props) {
       {message ? (
         <p
           aria-live="polite"
-          className="mt-3 text-xs leading-5 text-black/55"
+          className="mt-3 text-xs leading-5 text-white/55"
         >
           {message}
         </p>
@@ -157,13 +157,13 @@ export default function VehicleMatchInput({ onResolved }: Props) {
               key={`${candidate.brand}-${candidate.model}`}
               type="button"
               onClick={() => handleCandidate(candidate)}
-              className="btn-press flex min-h-12 items-center justify-between rounded-xl border border-black/10 bg-white px-4 py-3 text-left hover:border-black/20"
+              className="btn-press flex min-h-12 items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3 text-left hover:border-white/25"
             >
               <span>
-                <span className="block text-sm font-bold text-[#111214]">
+                <span className="block text-sm font-bold text-white">
                   {candidate.brand} {candidate.displayModel}
                 </span>
-                <span className="mt-0.5 block text-[11px] text-black/45">
+                <span className="mt-0.5 block text-[11px] text-white/45">
                   {candidate.bodyType}
                   {candidate.year ? ` · ${candidate.year}` : ""}
                 </span>

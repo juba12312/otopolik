@@ -6,31 +6,33 @@ import { formatPrice } from "@/lib/format";
 import { shimmer } from "@/lib/image-placeholders";
 import { CATEGORY_LABELS, getFeaturedProducts } from "@/lib/products";
 
+const CONTAINER = "mx-auto max-w-[1488px] px-5 sm:px-8 lg:px-12";
+
 export default function ShowroomProducts() {
   const featuredProducts = getFeaturedProducts(3);
 
   return (
-    <section className="blk bg-[#f5f4ef]">
-      <div className="wrap">
-        <div className="head rev">
-          <div>
-            <span className="mono text-[#e3262e]">Ürünler</span>
-            <h2>İhtiyacına uygun seti seç.</h2>
+    <section id="urunler" className="scroll-mt-24 py-20 sm:py-28 lg:py-32">
+      <div className={CONTAINER}>
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-2xl">
+            <span className="section-kicker">Ürünler</span>
+            <h2 className="section-title mt-5">İHTİYACINA UYGUN SETİ SEÇ</h2>
           </div>
-          <p>
+          <p className="max-w-sm text-white/60">
             EVA paspas, bagaj havuzu ve araç içi düzenleyici seçeneklerini
-            inceleyin.
+            incele.
           </p>
         </div>
 
-        <div className="rev-stagger grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:mt-14 lg:grid-cols-3">
           {featuredProducts.map((product) => (
             <Link
               key={product.slug}
               href="/olusturucu"
-              className="rev group overflow-hidden rounded-2xl border border-black/8 bg-white transition duration-300 hover:-translate-y-1 hover:border-black/18 hover:shadow-[0_20px_50px_rgba(25,23,20,0.08)]"
+              className="premium-card group flex flex-col overflow-hidden rounded-2xl"
             >
-              <div className="relative aspect-[4/3] overflow-hidden bg-[#eeece7]">
+              <div className="relative aspect-[4/3] overflow-hidden bg-surface">
                 <SafeImage
                   src={product.image}
                   alt={product.name}
@@ -42,21 +44,21 @@ export default function ShowroomProducts() {
                 />
               </div>
 
-              <div className="p-6">
-                <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#e3262e]">
+              <div className="flex flex-1 flex-col p-6">
+                <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[color:var(--red-hot)]">
                   {CATEGORY_LABELS[product.category]}
                 </p>
-                <h3 className="mt-3 text-2xl font-bold leading-tight text-[#111214]">
+                <h3 className="mt-3 text-2xl font-bold leading-tight text-foreground">
                   {product.name}
                 </h3>
-                <div className="mt-6 flex items-end justify-between gap-4 border-t border-black/8 pt-5">
+                <div className="mt-6 flex items-end justify-between gap-4 border-t border-white/10 pt-5">
                   <div>
-                    <p className="text-2xl font-bold text-[#111214]">
+                    <p className="text-2xl font-bold text-foreground">
                       {formatPrice(product.price)}
                     </p>
-                    <p className="mt-1 text-xs text-black/48">KDV dahil</p>
+                    <p className="mt-1 text-xs text-white/50">KDV dahil</p>
                   </div>
-                  <span className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-[#111214]">
+                  <span className="inline-flex min-h-11 items-center gap-2 text-sm font-bold text-foreground">
                     Tasarla
                     <ArrowRightIcon
                       aria-hidden="true"

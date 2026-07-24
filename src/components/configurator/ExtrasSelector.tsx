@@ -37,16 +37,16 @@ export default function ExtrasSelector({
         <label
           className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border px-4 py-4 transition-all ${
             heelPad
-              ? "border-[#e3262e] bg-[#e3262e]/[0.055] shadow-[0_0_0_3px_rgba(227,38,46,0.08)]"
-              : "border-black/10 bg-[#f8f7f3] hover:border-black/20"
+              ? "border-[#e3262e] bg-[#e3262e]/[0.12] shadow-[0_0_0_3px_rgba(227,38,46,0.18)]"
+              : "border-white/10 bg-white/[0.04] hover:border-white/25"
           }`}
         >
           <span>
-            <span className="block text-sm font-bold text-[#111214]">Topuk Pedi</span>
-            <span className="text-xs text-black/50">Sürücü tarafına metal görünümlü koruma</span>
+            <span className="block text-sm font-bold text-white">Topuk Pedi</span>
+            <span className="text-xs text-white/50">Sürücü tarafına metal görünümlü koruma</span>
           </span>
           <span className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-[#111214]">+{formatPrice(heelPadPrice)}</span>
+            <span className="text-sm font-semibold text-white">+{formatPrice(heelPadPrice)}</span>
             <input
               type="checkbox"
               data-testid="extra-heelpad"
@@ -61,16 +61,16 @@ export default function ExtrasSelector({
         <label
           className={`flex cursor-pointer items-center justify-between gap-3 rounded-xl border px-4 py-4 transition-all ${
             trunkMat
-              ? "border-[#e3262e] bg-[#e3262e]/[0.055] shadow-[0_0_0_3px_rgba(227,38,46,0.08)]"
-              : "border-black/10 bg-[#f8f7f3] hover:border-black/20"
+              ? "border-[#e3262e] bg-[#e3262e]/[0.12] shadow-[0_0_0_3px_rgba(227,38,46,0.18)]"
+              : "border-white/10 bg-white/[0.04] hover:border-white/25"
           }`}
         >
           <span>
-            <span className="block text-sm font-bold text-[#111214]">Bagaj Paspası</span>
-            <span className="text-xs text-black/50">Aynı renk kombinasyonuyla bagaj koruması</span>
+            <span className="block text-sm font-bold text-white">Bagaj Paspası</span>
+            <span className="text-xs text-white/50">Aynı renk kombinasyonuyla bagaj koruması</span>
           </span>
           <span className="flex items-center gap-2">
-            <span className="text-sm font-semibold text-[#111214]">+{formatPrice(trunkMatPrice)}</span>
+            <span className="text-sm font-semibold text-white">+{formatPrice(trunkMatPrice)}</span>
             <input
               type="checkbox"
               data-testid="extra-trunkmat"
@@ -85,16 +85,16 @@ export default function ExtrasSelector({
         <div
           className={`flex flex-col justify-between gap-3 rounded-xl border px-4 py-4 transition-all ${
             logoCount > 0
-              ? "border-[#e3262e] bg-[#e3262e]/[0.055] shadow-[0_0_0_3px_rgba(227,38,46,0.08)]"
-              : "border-black/10 bg-[#f8f7f3] hover:border-black/20"
+              ? "border-[#e3262e] bg-[#e3262e]/[0.12] shadow-[0_0_0_3px_rgba(227,38,46,0.18)]"
+              : "border-white/10 bg-white/[0.04] hover:border-white/25"
           }`}
         >
           <div>
-            <span className="block text-sm font-bold text-[#111214]">Marka Logosu</span>
-            <span className="text-xs text-black/50">Paspaslar için marka etiketi seçeneği</span>
+            <span className="block text-sm font-bold text-white">Marka Logosu</span>
+            <span className="text-xs text-white/50">Paspaslar için marka etiketi seçeneği</span>
           </div>
-          <div className="mt-2 flex items-center justify-between border-t border-black/10 pt-3">
-            <span className="text-sm font-semibold text-[#111214]">
+          <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-3">
+            <span className="text-sm font-semibold text-white">
               {logoCount > 0 ? `+${formatPrice(logoPrice * logoCount)}` : "Eklenmedi"}
             </span>
             <select
@@ -102,7 +102,7 @@ export default function ExtrasSelector({
               data-testid="extra-logo"
               onChange={(e) => onLogoCountChange(Number(e.target.value))}
               aria-label="Marka logosu adedi"
-              className="cursor-pointer rounded-lg border border-black/10 bg-white px-2 py-2 text-xs text-[#111214] focus:border-[#e3262e] focus:outline-none focus:ring-2 focus:ring-[#e3262e]/10"
+              className="cursor-pointer rounded-lg border border-white/15 bg-black/40 px-2 py-2 text-xs text-white focus:border-[#e3262e] focus:outline-none focus:ring-2 focus:ring-[#e3262e]/30"
             >
               <option value={0}>İstemiyorum</option>
               <option value={1}>1 Adet (Sürücü) (+{formatPrice(logoPrice)})</option>
@@ -115,20 +115,20 @@ export default function ExtrasSelector({
         <div
           className={`flex flex-col justify-between gap-3 rounded-xl border px-4 py-4 transition-all ${
             bagSize !== "none"
-              ? "border-[#e3262e] bg-[#e3262e]/[0.055] shadow-[0_0_0_3px_rgba(227,38,46,0.08)]"
-              : "border-black/10 bg-[#f8f7f3] hover:border-black/20"
+              ? "border-[#e3262e] bg-[#e3262e]/[0.12] shadow-[0_0_0_3px_rgba(227,38,46,0.18)]"
+              : "border-white/10 bg-white/[0.04] hover:border-white/25"
           }`}
         >
           <div>
-            <span className="flex items-center gap-1.5 text-sm font-bold text-[#111214]">
+            <span className="flex items-center gap-1.5 text-sm font-bold text-white">
               Bagaj Çantası
             </span>
-            <span className="text-xs text-black/50">
+            <span className="text-xs text-white/50">
               Özel cırtlı düzenleyici bagaj çantası
             </span>
           </div>
-          <div className="mt-2 flex items-center justify-between border-t border-black/10 pt-3">
-            <span className="flex items-baseline gap-1.5 text-sm font-semibold text-[#111214]">
+          <div className="mt-2 flex items-center justify-between border-t border-white/10 pt-3">
+            <span className="flex items-baseline gap-1.5 text-sm font-semibold text-white">
               {selectedBagPrice !== null ? (
                 <span>+{formatPrice(selectedBagPrice)}</span>
               ) : (
@@ -140,7 +140,7 @@ export default function ExtrasSelector({
               data-testid="extra-bag"
               onChange={(e) => onBagSizeChange(e.target.value as BagSize)}
               aria-label="Bagaj çantası boyutu"
-              className="cursor-pointer rounded-lg border border-black/10 bg-white px-2 py-2 text-xs text-[#111214] focus:border-[#e3262e] focus:outline-none focus:ring-2 focus:ring-[#e3262e]/10"
+              className="cursor-pointer rounded-lg border border-white/15 bg-black/40 px-2 py-2 text-xs text-white focus:border-[#e3262e] focus:outline-none focus:ring-2 focus:ring-[#e3262e]/30"
             >
               <option value="none">İstemiyorum</option>
               <option value="40cm">40 cm (1.850 ₺)</option>

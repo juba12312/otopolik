@@ -21,21 +21,35 @@ import {
 } from "@/lib/vehicle-compatibility";
 import { TURKEY_PROVINCES } from "@/lib/turkey-provinces";
 
-const LIGHT_INPUT_BASE =
-  "mt-1.5 w-full rounded-xl border bg-white px-4 py-3 font-normal text-[#111214] shadow-[0_8px_24px_rgba(25,23,20,0.035)] placeholder:text-black/35 focus:outline-none focus:shadow-[0_0_0_3px_rgba(227,38,46,0.1)]";
-function lightInputClass(hasError: boolean, extra = "") {
-  return `${LIGHT_INPUT_BASE} ${
+// Koyu form: temel input görünümü (koyu zemin, açık metin, odak halkası)
+// globals.css'teki `.premium-site input/select/textarea` genel kuralından gelir
+// — sitedeki tüm koyu formlarla aynı. Hata durumundaki kırmızı kenarlık genel
+// kuralı geçmek için satır-içi `DARK_ERROR_STYLE` ile uygulanır
+// (VehicleDetailsFields ile aynı desen).
+// `!` (important): globals.css'teki katmansız `.premium-site input:focus` kuralı
+// (beyaz odak halkası) Tailwind yardımcı sınıflarını geçer; ödeme formu için
+// kırmızı odak halkasını zorlamak üzere important kullanılır (yalnız bu inputlar).
+const DARK_INPUT_BASE =
+  "mt-1.5 w-full rounded-xl border px-4 py-3 font-normal text-white placeholder:text-white/50 focus:outline-none focus:border-[var(--brand-red)]! focus:shadow-[0_0_0_3px_rgba(237,27,36,0.3)]!";
+function darkInputClass(hasError: boolean, extra = "") {
+  return `${DARK_INPUT_BASE} ${
     hasError
-      ? "border-red-500/85 bg-red-50 focus:border-red-500"
-      : "border-black/10 focus:border-[#e3262e]"
+      ? "border-red-500/85 bg-red-950/25 focus:border-red-500"
+      : "border-white/15 bg-black/40"
   }${extra ? ` ${extra}` : ""}`;
 }
-const LIGHT_PAY_CARD =
-  "flex items-center gap-3 rounded-xl border border-black/10 bg-white px-4 py-3.5 shadow-[0_8px_24px_rgba(25,23,20,0.035)] transition-colors has-[:checked]:border-[#e3262e] has-[:checked]:bg-[#e3262e]/[0.06]";
-const LIGHT_CTA_PRIMARY =
-  "btn-press flex min-h-11 w-full items-center justify-center rounded-xl bg-[#e3262e] px-6 py-3.5 text-sm font-bold text-white hover:bg-[#c91f28] disabled:cursor-not-allowed disabled:opacity-50";
-const LIGHT_CTA_GHOST =
-  "min-h-11 flex-1 rounded-xl border border-black/15 px-4 py-2.5 text-xs font-semibold text-[#111214] transition-colors hover:bg-black/[0.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e3262e]";
+// Genel koyu input kuralı Tailwind sınıflarını geçer; hata kenarlığını görünür
+// kılmak için satır-içi stil (en yüksek öncelik) gerekir.
+const DARK_ERROR_STYLE = {
+  borderColor: "rgba(239, 68, 68, 0.85)",
+  boxShadow: "0 0 0 3px rgba(239, 68, 68, 0.18)",
+} as const;
+const DARK_PAY_CARD =
+  "flex items-center gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5 transition-colors has-[:checked]:border-[var(--brand-red)] has-[:checked]:bg-[var(--brand-red)]/[0.12]";
+const DARK_CTA_PRIMARY =
+  "btn-press flex min-h-11 w-full items-center justify-center rounded-xl bg-[var(--brand-red)] px-6 py-3.5 text-sm font-bold text-white hover:bg-[var(--brand-red-dark)] disabled:cursor-not-allowed disabled:opacity-50";
+const DARK_CTA_GHOST =
+  "min-h-11 flex-1 rounded-xl border border-white/15 px-4 py-2.5 text-xs font-semibold text-white/80 transition-colors hover:bg-white/[0.06] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-red)]";
 
 type CheckoutContent = {
   title: string;
@@ -190,25 +204,25 @@ export default function CheckoutPageClient({
 
   if (!isHydrated) {
     return (
-      <div className="min-h-screen bg-[#f5f4ef] text-[#111214]">
+      <div className="min-h-screen bg-background text-foreground">
       <div
         className="mx-auto max-w-5xl px-4 pt-32 pb-10 sm:pt-40 sm:pb-14"
         role="status"
         aria-live="polite"
         aria-label="Sipariş formu yükleniyor"
       >
-        <div className="h-4 w-20 animate-pulse rounded bg-black/10 motion-reduce:animate-none" />
-        <div className="mt-3 h-10 w-64 animate-pulse rounded bg-black/10 motion-reduce:animate-none" />
+        <div className="h-4 w-20 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
+        <div className="mt-3 h-10 w-64 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
         <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_320px]">
           <div className="space-y-5">
             {["w-full", "w-full", "w-2/3", "w-full"].map((width, index) => (
               <div key={index} className="space-y-2">
-                <div className="h-4 w-24 animate-pulse rounded bg-black/10 motion-reduce:animate-none" />
-                <div className={`h-11 ${width} animate-pulse rounded bg-black/10 motion-reduce:animate-none`} />
+                <div className="h-4 w-24 animate-pulse rounded bg-white/10 motion-reduce:animate-none" />
+                <div className={`h-11 ${width} animate-pulse rounded bg-white/10 motion-reduce:animate-none`} />
               </div>
             ))}
           </div>
-          <div className="h-72 animate-pulse rounded-2xl border border-black/10 bg-white motion-reduce:animate-none" />
+          <div className="h-72 animate-pulse rounded-2xl border border-white/10 bg-surface motion-reduce:animate-none" />
         </div>
         <span className="sr-only">Sipariş formunuz yükleniyor.</span>
       </div>
@@ -218,21 +232,21 @@ export default function CheckoutPageClient({
 
   if (items.length === 0) {
     return (
-      <div className="min-h-screen bg-[#f5f4ef] text-[#111214]">
+      <div className="min-h-screen bg-background text-foreground">
       <div className="mx-auto flex max-w-3xl flex-col items-center px-4 pt-32 pb-20 text-center sm:pt-40">
-        <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[#e3262e]/20 bg-[#e3262e]/[0.06]">
-          <ShoppingCartIcon className="h-7 w-7 text-[#e3262e]" aria-hidden="true" />
+        <span className="flex h-16 w-16 items-center justify-center rounded-2xl border border-[var(--red-hot)]/25 bg-[var(--red-hot)]/10">
+          <ShoppingCartIcon className="h-7 w-7 text-[var(--red-hot)]" aria-hidden="true" />
         </span>
-        <h1 className="mt-5 font-heading text-3xl font-bold text-[#111214]">
+        <h1 className="mt-5 font-heading text-3xl font-bold text-white">
           {content.emptyTitle ?? "Sepetiniz boş"}
         </h1>
-        <p className="mt-2 text-black/60">
+        <p className="mt-2 text-white/60">
           {content.emptyBody ??
             "Ödeme adımına geçmeden önce sepetinize ürün ekleyin."}
         </p>
         <Link
           href="/olusturucu"
-          className="btn-press mt-6 inline-flex rounded-xl bg-[#e3262e] px-7 py-3.5 text-sm font-bold text-white hover:bg-[#c91f28]"
+          className="btn-press mt-6 inline-flex rounded-xl bg-[var(--brand-red)] px-7 py-3.5 text-sm font-bold text-white hover:bg-[var(--brand-red-dark)]"
         >
           {content.ctaLabel ?? "Hemen Tasarla"}
         </Link>
@@ -392,15 +406,15 @@ export default function CheckoutPageClient({
   }
 
   return (
-    <div className="min-h-screen bg-[#f5f4ef] text-[#111214]">
+    <div className="min-h-screen bg-background text-foreground">
     <div className="mx-auto max-w-5xl px-4 pt-32 pb-10 sm:pt-40 sm:pb-14">
-      <span className="inline-flex items-center gap-2.5 text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-[#e3262e] before:h-[2px] before:w-5 before:bg-current before:content-['']">
+      <span className="inline-flex items-center gap-2.5 text-[0.6875rem] font-bold uppercase tracking-[0.22em] text-[var(--red-hot)] before:h-[2px] before:w-5 before:bg-current before:content-['']">
         Sipariş
       </span>
-      <h1 className="mt-3 font-heading text-4xl font-bold text-[#111214]">
+      <h1 className="mt-3 font-heading text-4xl font-bold text-white">
         {content.title}
       </h1>
-      <p id="checkout-description" className="mt-2 text-black/60">
+      <p id="checkout-description" className="mt-2 text-white/60">
         {content.description}
       </p>
 
@@ -415,18 +429,18 @@ export default function CheckoutPageClient({
           {missingVehicleItems.length > 0 ? (
             <section
               aria-labelledby="checkout-vehicle-title"
-              className="rounded-2xl border border-[#e3262e]/20 bg-[#e3262e]/[0.06] p-5"
+              className="rounded-2xl border border-[var(--red-hot)]/25 bg-[var(--red-hot)]/10 p-5"
             >
-              <p className="spec-value text-[10px] font-bold uppercase tracking-[0.16em] text-[#111214]">
+              <p className="spec-value text-[10px] font-bold uppercase tracking-[0.16em] text-white">
                 Üretim bilgisi gerekli
               </p>
               <h2
                 id="checkout-vehicle-title"
-                className="mt-1 font-heading text-xl font-bold text-[#111214]"
+                className="mt-1 font-heading text-xl font-bold text-white"
               >
                 Aracınızı tamamlayın
               </h2>
-              <p className="mt-2 text-sm leading-6 text-black/60">
+              <p className="mt-2 text-sm leading-6 text-white/60">
                 Sepetinizde araç bilgisi eksik {missingVehicleItems.length} ürün var.
                 Aşağıdaki bilgiler bu ürünlerin doğru kalıpla hazırlanması için kullanılacak.
               </p>
@@ -444,14 +458,14 @@ export default function CheckoutPageClient({
                 }}
                 idPrefix="checkout-vehicle"
                 showError={Boolean(errors.vehicle)}
-                tone="light"
+                tone="dark"
                 className="mt-5"
               />
             </section>
           ) : null}
 
           <div className="grid gap-5 sm:grid-cols-2">
-            <label htmlFor="checkout-fullName" className="block text-sm font-semibold text-[#111214]">
+            <label htmlFor="checkout-fullName" className="block text-sm font-semibold text-white">
               Ad Soyad
               <input
                 id="checkout-fullName"
@@ -465,15 +479,16 @@ export default function CheckoutPageClient({
                 onBlur={(e) => validateField("fullName", e.target.value)}
                 aria-invalid={Boolean(errors.fullName)}
                 aria-describedby={errors.fullName ? "checkout-fullName-error" : undefined}
-                className={lightInputClass(Boolean(errors.fullName))}
+                style={errors.fullName ? DARK_ERROR_STYLE : undefined}
+                className={darkInputClass(Boolean(errors.fullName))}
               />
               {errors.fullName && (
-                <p id="checkout-fullName-error" role="alert" className="mt-1 text-xs font-medium text-red-600">
+                <p id="checkout-fullName-error" role="alert" className="mt-1 text-xs font-medium text-red-400">
                   {errors.fullName}
                 </p>
               )}
             </label>
-            <label htmlFor="checkout-phone" className="block text-sm font-semibold text-[#111214]">
+            <label htmlFor="checkout-phone" className="block text-sm font-semibold text-white">
               Telefon
               <input
                 id="checkout-phone"
@@ -489,10 +504,11 @@ export default function CheckoutPageClient({
                 aria-invalid={Boolean(errors.phone)}
                 aria-describedby={errors.phone ? "checkout-phone-error" : undefined}
                 placeholder="05XX XXX XX XX"
-                className={lightInputClass(Boolean(errors.phone))}
+                style={errors.phone ? DARK_ERROR_STYLE : undefined}
+                className={darkInputClass(Boolean(errors.phone))}
               />
               {errors.phone && (
-                <p id="checkout-phone-error" role="alert" className="mt-1 text-xs font-medium text-red-600">
+                <p id="checkout-phone-error" role="alert" className="mt-1 text-xs font-medium text-red-400">
                   {errors.phone}
                 </p>
               )}
@@ -500,7 +516,7 @@ export default function CheckoutPageClient({
           </div>
 
           <div className="grid gap-5 sm:grid-cols-2">
-            <label htmlFor="checkout-city" className="block text-sm font-semibold text-[#111214]">
+            <label htmlFor="checkout-city" className="block text-sm font-semibold text-white">
               Şehir (İl)
               <div className="relative">
                 <select
@@ -512,28 +528,29 @@ export default function CheckoutPageClient({
                   onBlur={(e) => validateField("city", e.target.value)}
                   aria-invalid={Boolean(errors.city)}
                   aria-describedby={errors.city ? "checkout-city-error" : undefined}
-                  className={lightInputClass(
+                  style={errors.city ? DARK_ERROR_STYLE : undefined}
+                  className={darkInputClass(
                     Boolean(errors.city),
-                    `appearance-none ${!form.city ? "text-black/40" : "text-[#111214]"}`
+                    `appearance-none ${!form.city ? "text-white/40" : "text-white"}`
                   )}
                 >
                   <option value="" disabled hidden>İl seçin</option>
-                  {TURKEY_PROVINCES.map(p => <option key={p} value={p} className="text-black">{p}</option>)}
+                  {TURKEY_PROVINCES.map(p => <option key={p} value={p} className="text-white">{p}</option>)}
                 </select>
-                <div className="pointer-events-none absolute inset-y-0 right-4 flex items-center pt-1.5 text-black/40">
+                <div className="pointer-events-none absolute inset-y-0 right-4 flex items-center pt-1.5 text-white/40">
                   <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                   </svg>
                 </div>
               </div>
               {errors.city && (
-                <p id="checkout-city-error" role="alert" className="mt-1 text-xs font-medium text-red-600">
+                <p id="checkout-city-error" role="alert" className="mt-1 text-xs font-medium text-red-400">
                   {errors.city}
                 </p>
               )}
             </label>
 
-            <label htmlFor="checkout-district" className="block text-sm font-semibold text-[#111214]">
+            <label htmlFor="checkout-district" className="block text-sm font-semibold text-white">
               İlçe
               <input
                 id="checkout-district"
@@ -547,17 +564,18 @@ export default function CheckoutPageClient({
                 aria-invalid={Boolean(errors.district)}
                 aria-describedby={errors.district ? "checkout-district-error" : undefined}
                 placeholder="Örn: Kadıköy"
-                className={lightInputClass(Boolean(errors.district))}
+                style={errors.district ? DARK_ERROR_STYLE : undefined}
+                className={darkInputClass(Boolean(errors.district))}
               />
               {errors.district && (
-                <p id="checkout-district-error" role="alert" className="mt-1 text-xs font-medium text-red-600">
+                <p id="checkout-district-error" role="alert" className="mt-1 text-xs font-medium text-red-400">
                   {errors.district}
                 </p>
               )}
             </label>
           </div>
 
-          <label htmlFor="checkout-address" className="block text-sm font-semibold text-[#111214]">
+          <label htmlFor="checkout-address" className="block text-sm font-semibold text-white">
             Adres
             <textarea
               id="checkout-address"
@@ -571,16 +589,17 @@ export default function CheckoutPageClient({
               onBlur={(e) => validateField("address", e.target.value)}
               aria-invalid={Boolean(errors.address)}
               aria-describedby={errors.address ? "checkout-address-error" : undefined}
-              className={lightInputClass(Boolean(errors.address))}
+              style={errors.address ? DARK_ERROR_STYLE : undefined}
+              className={darkInputClass(Boolean(errors.address))}
             />
             {errors.address && (
-              <p id="checkout-address-error" role="alert" className="mt-1 text-xs font-medium text-red-600">
+              <p id="checkout-address-error" role="alert" className="mt-1 text-xs font-medium text-red-400">
                 {errors.address}
               </p>
             )}
           </label>
 
-          <label htmlFor="checkout-note" className="block text-sm font-semibold text-[#111214]">
+          <label htmlFor="checkout-note" className="block text-sm font-semibold text-white">
             Sipariş Notu (opsiyonel)
             <textarea
               id="checkout-note"
@@ -589,16 +608,16 @@ export default function CheckoutPageClient({
               autoComplete="off"
               value={form.note}
               onChange={(e) => handleChange("note", e.target.value)}
-              className={lightInputClass(false)}
+              className={darkInputClass(false)}
             />
           </label>
 
           <fieldset>
-            <legend className="spec-value mb-2 text-[11px] font-medium uppercase tracking-[0.18em] text-black/55">
+            <legend className="spec-value mb-2 text-[11px] font-medium uppercase tracking-[0.18em] text-white/55">
               Sipariş ve ödeme tercihi
             </legend>
             <div className="space-y-2">
-              <label className={LIGHT_PAY_CARD}>
+              <label className={DARK_PAY_CARD}>
                 <input
                   type="radio"
                   name="payment"
@@ -607,11 +626,11 @@ export default function CheckoutPageClient({
                   onChange={() => setPaymentMethod("whatsapp")}
                   className="accent-[var(--brand-red)]"
                 />
-                <span className="text-sm font-medium text-[#111214]">
+                <span className="text-sm font-medium text-white">
                   WhatsApp ile teklif ve sipariş onayı
                 </span>
               </label>
-              <label className={LIGHT_PAY_CARD}>
+              <label className={DARK_PAY_CARD}>
                 <input
                   type="radio"
                   name="payment"
@@ -620,14 +639,14 @@ export default function CheckoutPageClient({
                   onChange={() => setPaymentMethod("kapida")}
                   className="accent-[var(--brand-red)]"
                 />
-                <span className="text-sm font-medium text-[#111214]">
+                <span className="text-sm font-medium text-white">
                   WhatsApp onayından sonra kapıda ödeme
                 </span>
               </label>
             </div>
           </fieldset>
 
-          <label className="flex items-start gap-3 rounded-xl border border-black/10 bg-white px-4 py-3.5 shadow-[0_8px_24px_rgba(25,23,20,0.035)]">
+          <label className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3.5">
             <input
               id="checkout-legal"
               type="checkbox"
@@ -646,20 +665,20 @@ export default function CheckoutPageClient({
               aria-invalid={Boolean(errors.legal)}
               aria-describedby={errors.legal ? "checkout-legal-error" : undefined}
             />
-            <span className="text-sm leading-6 text-black/70">
+            <span className="text-sm leading-6 text-white/70">
              {" "}WhatsApp üzerinden sağlanacak ön bilgilendirme ve mesafeli satış koşullarını okudum, kabul ediyorum.
             </span>
           </label>
           {errors.legal ? (
-            <p id="checkout-legal-error" role="alert" className="text-xs font-medium text-red-600">
+            <p id="checkout-legal-error" role="alert" className="text-xs font-medium text-red-400">
               {errors.legal}
             </p>
           ) : null}
         </div>
 
-        <aside className="h-fit rounded-[1.5rem] border border-black/10 bg-white p-6 shadow-[0_14px_40px_rgba(25,23,20,0.08)]">
-          <h2 className="font-heading text-xl font-bold text-[#111214]">Sipariş Özeti</h2>
-          <ul className="mt-4 space-y-2 text-sm text-black/60">
+        <aside className="premium-card h-fit p-6">
+          <h2 className="font-heading text-xl font-bold text-white">Sipariş Özeti</h2>
+          <ul className="mt-4 space-y-2 text-sm text-white/60">
             {items.map((item) => (
               <li key={`${item.slug}-${item.color}`} className="flex items-start justify-between gap-2">
                 <span className="min-w-0">
@@ -667,30 +686,30 @@ export default function CheckoutPageClient({
                     {item.name} ({item.color}) × {item.quantity}
                   </span>
                   {item.configuration?.vehicle ? (
-                    <span className="mt-0.5 block line-clamp-2 text-[11px] leading-4 text-black/55">
+                    <span className="mt-0.5 block line-clamp-2 text-[11px] leading-4 text-white/55">
                       {item.configuration.vehicle}
                     </span>
                   ) : null}
                 </span>
-                <span className="spec-value shrink-0 font-medium text-[#111214]">
+                <span className="spec-value shrink-0 font-medium text-white">
                   {formatPrice(item.price * item.quantity)}
                 </span>
               </li>
             ))}
           </ul>
-          <div className="mt-4 flex items-center justify-between border-t border-black/10 pt-4">
-            <span className="text-sm text-black/60">Kargo</span>
+          <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-4">
+            <span className="text-sm text-white/60">Kargo</span>
             <span
-              className="spec-value text-sm font-medium text-[#111214]"
+              className="spec-value text-sm font-medium text-white"
               data-testid="checkout-shipping-value"
             >
               {shippingCost === 0 ? "Ücretsiz" : formatPrice(shippingCost)}
             </span>
           </div>
           <div className="mt-3 flex items-center justify-between">
-            <span className="font-heading text-lg font-bold uppercase text-[#111214]">Toplam</span>
+            <span className="font-heading text-lg font-bold uppercase text-white">Toplam</span>
             <span
-              className="spec-value text-xl font-semibold text-[#111214]"
+              className="spec-value text-xl font-semibold text-white"
               data-testid="checkout-order-total"
             >
               {formatPrice(orderTotal)}
@@ -699,7 +718,7 @@ export default function CheckoutPageClient({
           {submitError ? (
             <p
               role="alert"
-              className="mt-4 rounded-xl border border-red-500/40 bg-red-50 px-3 py-2 text-xs font-medium text-red-600"
+              className="mt-4 rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs font-medium text-red-300"
             >
               {submitError}
             </p>
@@ -711,13 +730,13 @@ export default function CheckoutPageClient({
               role="group"
               aria-label="WhatsApp gönderim teyidi"
               data-testid="whatsapp-confirm-panel"
-              className="mt-6 rounded-2xl border border-[#e3262e]/35 bg-[#e3262e]/[0.06] p-4 focus:outline-none"
+              className="mt-6 rounded-2xl border border-[var(--red-hot)]/35 bg-[var(--red-hot)]/10 p-4 focus:outline-none"
             >
-              <p className="font-heading text-base font-bold text-[#111214]">
+              <p className="font-heading text-base font-bold text-white">
                 Özet WhatsApp&apos;ta hazırlandı
               </p>
-              <p className="mt-1 text-xs leading-5 text-black/60">
-                WhatsApp&apos;ta açılan mesajı <strong className="text-[#111214]">gönderdikten sonra</strong>{" "}
+              <p className="mt-1 text-xs leading-5 text-white/60">
+                WhatsApp&apos;ta açılan mesajı <strong className="text-white">gönderdikten sonra</strong>{" "}
                 siparişinizi tamamlayın. Henüz göndermediyseniz sepetiniz korunur;
                 sipariş yalnızca WhatsApp onayı bekliyor.
               </p>
@@ -725,7 +744,7 @@ export default function CheckoutPageClient({
                 type="button"
                 onClick={handleConfirmSent}
                 data-testid="confirm-sent"
-                className={`${LIGHT_CTA_PRIMARY} mt-4 py-3`}
+                className={`${DARK_CTA_PRIMARY} mt-4 py-3`}
               >
                 Gönderdim, siparişi tamamla
               </button>
@@ -734,7 +753,7 @@ export default function CheckoutPageClient({
                   type="button"
                   onClick={handleNotYet}
                   data-testid="not-yet"
-                  className={LIGHT_CTA_GHOST}
+                  className={DARK_CTA_GHOST}
                 >
                   Henüz göndermedim
                 </button>
@@ -742,7 +761,7 @@ export default function CheckoutPageClient({
                   type="button"
                   onClick={handleReopenSummary}
                   data-testid="reopen-summary"
-                  className={LIGHT_CTA_GHOST}
+                  className={DARK_CTA_GHOST}
                 >
                   Özeti WhatsApp&apos;ta yeniden aç
                 </button>
@@ -751,7 +770,7 @@ export default function CheckoutPageClient({
                 <p
                   role="status"
                   data-testid="not-yet-ack"
-                  className="mt-3 text-xs leading-5 text-black/60"
+                  className="mt-3 text-xs leading-5 text-white/60"
                 >
                   Sepetiniz korundu. Hazır olduğunuzda özeti yeniden açıp mesajı
                   gönderebilir, sonra siparişinizi tamamlayabilirsiniz.
@@ -760,37 +779,37 @@ export default function CheckoutPageClient({
             </div>
           ) : (
             <>
-              <p className="mt-4 rounded-xl border border-dashed border-black/15 bg-black/[0.03] px-3 py-2 text-xs leading-5 text-black/60">
+              <p className="mt-4 rounded-xl border border-dashed border-white/15 bg-white/[0.03] px-3 py-2 text-xs leading-5 text-white/60">
                 WhatsApp penceresinde hazırlanan özeti göndermeden sipariş
                 kesinleşmez. Mesajı gönderdikten sonra{" "}
-                <strong className="text-[#111214]">&quot;Gönderdim&quot;</strong> ile
+                <strong className="text-white">&quot;Gönderdim&quot;</strong> ile
                 siparişinizi tamamlayın; sepetiniz yalnızca o zaman temizlenir.
               </p>
               <button
                 type="submit"
                 disabled={isSubmitting}
                 data-testid="prepare-summary"
-                className={`${LIGHT_CTA_PRIMARY} mt-6`}
+                className={`${DARK_CTA_PRIMARY} mt-6`}
               >
                 {isSubmitting ? "Hazırlanıyor…" : "WhatsApp'ta Sipariş Özetini Aç"}
               </button>
             </>
           )}
 
-          <ul className="mt-5 space-y-2 border-t border-black/10 pt-5 text-[11px] text-black/55">
+          <ul className="mt-5 space-y-2 border-t border-white/10 pt-5 text-[11px] text-white/55">
             <li className="flex items-center gap-2">
-              <ShieldCheckIcon className="h-3.5 w-3.5 shrink-0 text-emerald-600" aria-hidden="true" />
+              <ShieldCheckIcon className="h-3.5 w-3.5 shrink-0 text-emerald-400" aria-hidden="true" />
               <span>Uyumluluk siparişten önce teyit edilir</span>
             </li>
             <li className="flex items-center gap-2">
-              <TruckIcon className="h-3.5 w-3.5 shrink-0 text-[#111214]" aria-hidden="true" />
+              <TruckIcon className="h-3.5 w-3.5 shrink-0 text-white" aria-hidden="true" />
               <span>{settings.estimatedDispatch} içinde kargoda</span>
             </li>
           </ul>
 
-          <div className="mt-5 flex items-center justify-center gap-3 rounded-xl bg-black/[0.03] px-4 py-3.5">
-            <ShieldCheckIcon className="h-5 w-5 shrink-0 text-emerald-600" strokeWidth={1.5} aria-hidden="true" />
-            <span className="text-[11px] leading-4 text-black/55">
+          <div className="mt-5 flex items-center justify-center gap-3 rounded-xl bg-white/[0.04] px-4 py-3.5">
+            <ShieldCheckIcon className="h-5 w-5 shrink-0 text-emerald-400" strokeWidth={1.5} aria-hidden="true" />
+            <span className="text-[11px] leading-4 text-white/55">
               Ödeme, WhatsApp onayından sonra kapıda alınır; bu sayfada kart
               bilgisi istenmez.
             </span>

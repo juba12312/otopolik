@@ -1,9 +1,13 @@
 import Hero from "@/components/home/Hero";
-import ShowroomBento from "@/components/home/ShowroomBento";
-import ShowroomProducts from "@/components/home/ShowroomProducts";
-import ShowroomFaq from "@/components/home/ShowroomFaq";
 import ShowroomTrustStrip from "@/components/home/ShowroomTrustStrip";
-import ShowroomRevealInitializer from "@/components/home/ShowroomRevealInitializer";
+import ShowroomDetailStrip from "@/components/home/ShowroomDetailStrip";
+import ShowroomBeforeAfter from "@/components/home/ShowroomBeforeAfter";
+import ShowroomConfiguratorBanner from "@/components/home/ShowroomConfiguratorBanner";
+import ShowroomProcess from "@/components/home/ShowroomProcess";
+import ShowroomProducts from "@/components/home/ShowroomProducts";
+import ShowroomGallery from "@/components/home/ShowroomGallery";
+import ShowroomFaq from "@/components/home/ShowroomFaq";
+import ShowroomFinalCTA from "@/components/home/ShowroomFinalCTA";
 
 import {
   getFaqs,
@@ -31,14 +35,18 @@ export default async function Home() {
   }));
 
   return (
-    <div className="showroom-page">
+    <>
       <Hero />
       <ShowroomTrustStrip />
-      <ShowroomBento />
+      <ShowroomDetailStrip />
+      <ShowroomBeforeAfter />
+      <ShowroomConfiguratorBanner />
+      <ShowroomProcess />
       <ShowroomProducts />
+      <ShowroomGallery />
       <ShowroomFaq items={faqItems} />
-      <ShowroomRevealInitializer />
+      <ShowroomFinalCTA />
       {renderJsonLd(faqPageSchema(faqItems))}
-    </div>
+    </>
   );
 }
